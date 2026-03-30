@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Lifestack.ai interactive layout demo with animated text flow and hover-based feature preview.">
+  <title>Lifestack.ai Interactive Demo</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; }
+    html, body {
+      background: radial-gradient(ellipse at 50% 40%, #0f0f14 0%, #0a0a0c 100%);
+      color: #e8e4dc; height: 100vh; overflow: hidden;
+    }
+    body { font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, serif; }
+
+    #stage { position: relative; width: 100vw; height: 100vh; overflow: hidden; }
+
+    .line {
+      position: absolute; white-space: pre; z-index: 1; color: #e8e4dc;
+      user-select: text; -webkit-user-select: text;
+    }
+
+    .headline-line {
+      position: absolute; white-space: pre;
+      font-weight: 700; color: #fff; letter-spacing: -0.5px; z-index: 2;
+      user-select: text; -webkit-user-select: text;
+    }
+
+    .drop-cap {
+      position: absolute; pointer-events: none; z-index: 2;
+      font-weight: 700; color: #c4a35a;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0.12), rgba(255,255,255,0.02) 28%, rgba(0,0,0,0.1) 100%),
+        radial-gradient(120% 90% at 10% 0%, rgba(160,180,255,0.35), transparent 50%),
+        linear-gradient(135deg, #121a34, #201735 55%, #122538);
+      box-shadow:
+        0 20px 48px rgba(0,0,0,0.46),
+        inset 0 1px 0 rgba(255,255,255,0.18);
+      pointer-events: none;
+      z-index: 10;
+      will-change: transform;
+      overflow: hidden;
+    }
+
+    .orb::before {
+      content: "";
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      top: 12px;
+      height: 8px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(130,238,176,0.95), rgba(128,170,255,0.95));
+      box-shadow: 0 0 16px rgba(140,205,255,0.5);
+      opacity: 0.9;
+    }
+
+    .orb::after {
+      content: "";
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      top: 30px;
+      bottom: 12px;
+      border-radius: 10px;
+      background:
+        repeating-linear-gradient(
+          to bottom,
+          rgba(255,255,255,0.18) 0px,
+          rgba(255,255,255,0.18) 1px,
+          transparent 1px,
+          transparent 11px
+        );
+      opacity: 0.65;
+    }
+    .pullquote-box {
+      position: absolute; pointer-events: none; z-index: 3;
+      border-left: 3px solid #6b5a3d; padding-left: 14px;
+    }
+    .pullquote-line {
+      position: absolute; white-space: pre;
+      font-style: italic; color: #b8a070;
+      user-select: text; -webkit-user-select: text;
+    }
+
+    .hint {
+      position: fixed; top: 16px; left: 50%; transform: translateX(-50%);
+      font: 400 13px/1 "Helvetica Neue", Helvetica, Arial, sans-serif;
+      color: rgba(255,255,255,0.22); z-index: 100;
+      background: rgba(0,0,0,0.45); padding: 8px 18px; border-radius: 999px;
+      pointer-events: none; white-space: nowrap;
+    }
+
+    .demo-card {
+      position: fixed;
+      width: min(320px, calc(100vw - 24px));
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.1);
+      background: linear-gradient(160deg, rgba(17,20,35,0.95), rgba(14,10,24,0.92));
+      box-shadow: 0 16px 48px rgba(0,0,0,0.45);
+      color: #eceaff;
+      z-index: 120;
+      opacity: 0;
+      transform: translateY(6px) scale(0.985);
+      transition: opacity 120ms ease, transform 140ms ease;
+      pointer-events: none;
+    }
+
+    .demo-card.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .demo-card-kicker {
+      font: 600 11px/1.2 "Helvetica Neue", Helvetica, Arial, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: rgba(173, 159, 255, 0.88);
+      margin-bottom: 6px;
+    }
+
+    .demo-card-title {
+      font: 700 16px/1.25 "Helvetica Neue", Helvetica, Arial, sans-serif;
+      margin-bottom: 8px;
+    }
+
+    .demo-card-copy {
+      font: 400 13px/1.35 "Helvetica Neue", Helvetica, Arial, sans-serif;
+      color: rgba(235, 232, 255, 0.8);
+      margin-bottom: 10px;
+      min-height: 34px;
+    }
+
+    .demo-card-metrics {
+      display: flex;
+      gap: 12px;
+      font: 500 12px/1.2 "Helvetica Neue", Helvetica, Arial, sans-serif;
+      color: rgba(198, 238, 220, 0.9);
+    }
+
+    @media (max-width: 760px) {
+      .hint { display: none; }
+      .demo-card { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div id="stage"></div>
+  <div class="hint">Drag demo cards · Click to pause · Hover text for Lifestack.ai demo</div>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
